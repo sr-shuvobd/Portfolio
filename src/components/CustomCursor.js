@@ -1,74 +1,65 @@
 "use client";
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+
+const follow = { stiffness: 440, damping: 28, mass: 0.5 };
 
 export default function CustomCursor() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHovering, setIsHovering] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const reduced = useReducedMotion();
+  const x = useMotionValue(-60);
+  const y = useMotionValue(-60);
+  const ringX = useSpring(x, follow);
+  const ringY = useSpring(y, follow);
+  const opacity = useMotionValue(0);
+  const [hovering, setHovering] = useState(false);
 
   useEffect(() => {
-    setTimeout(() => {
-      setMounted(true);
-      setIsMobile(window.innerWidth < 768);
-    }, 0);
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
-    const updateMousePosition = (e) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
+    if (reduced || !window.matchMedia("(any-pointer: fine)").matches) return;
 
-    const handleMouseOver = (e) => {
-      if (
-        e.target.tagName.toLowerCase() === "a" ||
-        e.target.tagName.toLowerCase() === "button" ||
-        e.target.closest("a") ||
-        e.target.closest("button")
-      ) {
-        setIsHovering(true);
-      } else {
-        setIsHovering(false);
+    const hide = () => opacity.set(0);
+    const move = (event) => {
+      if (event.pointerType !== "mouse") return hide();
+      if (!opacity.get()) {
+        ringX.jump(event.clientX);
+        ringY.jump(event.clientY);
       }
+      x.set(event.clientX);
+      y.set(event.clientY);
+      opacity.set(1);
+    };
+    const hover = (event) => {
+      setHovering(Boolean(event.target.closest("a,button,input,textarea")));
     };
 
-    window.addEventListener("resize", handleResize);
-    window.addEventListener("mousemove", updateMousePosition);
-    window.addEventListener("mouseover", handleMouseOver);
-
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerover", hover);
+    document.documentElement.addEventListener("pointerleave", hide);
+    window.addEventListener("blur", hide);
     return () => {
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("mousemove", updateMousePosition);
-      window.removeEventListener("mouseover", handleMouseOver);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerover", hover);
+      document.documentElement.removeEventListener("pointerleave", hide);
+      window.removeEventListener("blur", hide);
     };
-  }, []);
-
-  if (!mounted || isMobile) return null;
+  }, [x, y, ringX, ringY, opacity, reduced]);
 
   return (
-    <>
-      {/* Small dot */}
+    <motion.div aria-hidden="true" style={{ opacity }} className="motion-reduce:hidden pointer-events-none fixed top-0 left-0 z-[100] mix-blend-screen">
       <motion.div
-        className="fixed top-0 left-0 w-3 h-3 bg-cyan-400 rounded-full pointer-events-none z-[100] mix-blend-screen"
-        animate={{
-          x: mousePosition.x - 6,
-          y: mousePosition.y - 6,
-          scale: isHovering ? 0 : 1,
-        }}
-        transition={{ type: "spring", stiffness: 1000, damping: 28, mass: 0.1 }}
+        className="absolute -left-1.5 -top-1.5 size-3 rounded-full bg-cyan-400"
+        style={{ x, y }}
+        animate={{ scale: hovering ? 0 : 1 }}
       />
-      
-      {/* Outer ring */}
       <motion.div
-        className="fixed top-0 left-0 w-8 h-8 border border-purple-500 rounded-full pointer-events-none z-[100] mix-blend-screen"
+        className="absolute -left-4 -top-4 size-8 rounded-full border"
+        style={{ x: ringX, y: ringY }}
         animate={{
-          x: mousePosition.x - 16,
-          y: mousePosition.y - 16,
-          scale: isHovering ? 1.5 : 1,
-          backgroundColor: isHovering ? "rgba(139, 92, 246, 0.2)" : "rgba(139, 92, 246, 0)",
-          borderColor: isHovering ? "rgba(6, 182, 212, 0.8)" : "rgba(139, 92, 246, 0.5)",
+          scale: hovering ? 1.45 : 1,
+          backgroundColor: hovering ? "rgba(139,92,246,.15)" : "rgba(139,92,246,0)",
+          borderColor: hovering ? "rgba(6,182,212,.8)" : "rgba(139,92,246,.6)",
         }}
-        transition={{ type: "spring", stiffness: 250, damping: 20, mass: 0.2 }}
+        transition={{ type: "spring", stiffness: 330, damping: 22 }}
       />
-    </>
+    </motion.div>
   );
 }

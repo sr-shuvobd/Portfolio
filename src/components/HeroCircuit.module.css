@@ -1,0 +1,47 @@
+.circuit {
+  position: absolute;
+  width: 190%;
+  max-width: none;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  fill: none;
+  color: #22d3ee;
+  stroke: currentColor;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.circuit g:nth-child(3n + 1) { color: #a78bfa; }
+.circuit g:nth-child(3n) { color: #34d399; }
+
+.signal {
+  stroke-width: 2;
+  stroke-dasharray: 0.14 1.2;
+  animation: travel 6s ease-in-out infinite;
+  animation-delay: inherit;
+}
+.node {
+  fill: currentColor;
+  opacity: 0;
+  animation: light 6s ease-out infinite;
+  animation-delay: inherit;
+}
+
+@keyframes travel {
+  0% { stroke-dashoffset: .15; opacity: 0; }
+  12%, 29% { opacity: .85; }
+  38%, 100% { stroke-dashoffset: -1.02; opacity: 0; }
+}
+@keyframes light {
+  0%, 29%, 53%, 100% { opacity: 0; }
+  35% { opacity: 1; }
+}
+@media (max-width: 639px) {
+  .circuit { width: 202%; opacity: .75; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .circuit { width: 158%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signal, .node { display: none; }
+}

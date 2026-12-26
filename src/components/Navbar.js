@@ -24,7 +24,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
 
-      if (pathname !== "/") return; // Only highlight sections on home page
+      if (pathname !== "/") return;
 
       const sections = navLinks.map((link) => link.name.toLowerCase());
       const scrollPosition = window.scrollY + 200;
@@ -41,7 +41,8 @@ export default function Navbar() {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [pathname]);
 
@@ -51,10 +52,10 @@ export default function Navbar() {
         scrolled ? "pt-4" : "pt-6"
       }`}
     >
-      <div 
+      <div
         className={`flex items-center justify-between transition-all duration-500 ${
-          scrolled 
-            ? "w-[90%] max-w-5xl glass-card rounded-full px-6 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.3)] border-slate-700/50 bg-[#0f172a]/70 backdrop-blur-xl" 
+          scrolled
+            ? "w-[90%] max-w-5xl glass-card rounded-full px-6 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.3)] border-slate-700/50 bg-[#0f172a]/70 backdrop-blur-xl"
             : "w-full container mx-auto px-6 md:px-12 py-2"
         }`}
       >
@@ -70,7 +71,7 @@ export default function Navbar() {
         </motion.a>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-2">
+        <nav className="site-links hidden md:flex items-center gap-2">
           {navLinks.map((link, index) => {
             const isActive = pathname === "/" && activeSection === link.name.toLowerCase();
             const linkHref = pathname === "/" ? link.href : `/${link.href}`;
@@ -79,6 +80,8 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={linkHref}
+                style={{ "--order": index }}
+                aria-current={isActive ? "location" : undefined}
                 className={`relative px-4 py-2 text-sm font-medium transition-colors rounded-full ${
                   isActive ? "text-white" : "text-slate-300 hover:text-white"
                 }`}
@@ -119,6 +122,8 @@ export default function Navbar() {
           </a>
           <button
             onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={isOpen}
             className="text-slate-300 hover:text-white focus:outline-none"
           >
             {isOpen ? <FiX size={28} /> : <FiMenu size={28} />}
@@ -134,9 +139,9 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden absolute top-24 left-1/2 -translate-x-1/2 w-[90%] glass-card rounded-2xl border border-slate-700 py-6 flex flex-col items-center gap-4 shadow-2xl z-40 bg-[#0f172a]/95 backdrop-blur-3xl"
+            className="site-links md:hidden absolute top-24 left-1/2 -translate-x-1/2 w-[90%] glass-card rounded-2xl border border-slate-700 py-6 flex flex-col items-center gap-4 shadow-2xl z-40 bg-[#0f172a]/95 backdrop-blur-3xl"
           >
-            {navLinks.map((link) => {
+            {navLinks.map((link, index) => {
               const isActive = pathname === "/" && activeSection === link.name.toLowerCase();
               const linkHref = pathname === "/" ? link.href : `/${link.href}`;
 
@@ -144,6 +149,8 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   href={linkHref}
+                  style={{ "--order": index }}
+                  aria-current={isActive ? "location" : undefined}
                   onClick={() => setIsOpen(false)}
                   className={`text-base font-semibold px-6 py-2.5 rounded-full w-3/4 text-center transition-all ${
                     isActive

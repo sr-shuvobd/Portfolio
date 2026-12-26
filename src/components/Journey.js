@@ -1,55 +1,56 @@
 "use client";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { SectionHeading } from "./Motion";
 import { FiBookOpen, FiCode, FiCpu, FiLayout, FiServer, FiStar, FiArrowDownCircle } from "react-icons/fi";
 
 const journeySteps = [
   {
     title: "Started Programming with C/C++",
     description: "Learned core programming concepts, data structures, and algorithms. Built a strong foundation in problem-solving logic.",
-    icon: <FiCpu size={24} />,
+    icon: FiCpu,
     color: "from-blue-600 to-cyan-500",
-    shadow: "shadow-blue-500/20",
+    shadow: "hover:shadow-[0_18px_40px_-20px_rgba(59,130,246,0.35)]",
     date: "The Beginning",
   },
   {
     title: "Competitive Programming",
     description: "Practiced problem-solving extensively and achieved a 2★ rating on CodeChef. Competed in various online coding contests.",
-    icon: <FiStar size={24} />,
-    color: "from-yellow-500 to-amber-500",
-    shadow: "shadow-yellow-500/20",
+    icon: FiStar,
+    color: "from-amber-500 to-yellow-400",
+    shadow: "hover:shadow-[0_18px_40px_-20px_rgba(245,158,11,0.32)]",
     date: "Logic Mastery",
   },
   {
     title: "Learned Frontend Development",
     description: "Mastered HTML, CSS, JavaScript, and modern UI design principles. Started crafting responsive and interactive user interfaces.",
-    icon: <FiLayout size={24} />,
+    icon: FiLayout,
     color: "from-pink-500 to-rose-500",
-    shadow: "shadow-pink-500/20",
+    shadow: "hover:shadow-[0_18px_40px_-20px_rgba(236,72,153,0.32)]",
     date: "UI/UX Era",
   },
   {
     title: "Built React & Next.js Projects",
     description: "Transitioned to component-based architecture and server-side rendering, building dynamic web applications with modern state management.",
-    icon: <FiCode size={24} />,
+    icon: FiCode,
     color: "from-cyan-400 to-blue-500",
-    shadow: "shadow-cyan-500/20",
-    date: "Frontend scaling",
+    shadow: "hover:shadow-[0_18px_40px_-20px_rgba(6,182,212,0.35)]",
+    date: "Frontend Scaling",
   },
   {
     title: "Mastered MERN Stack",
     description: "Learned Node.js, Express, and MongoDB for full-stack application development. Integrated RESTful APIs, authentication, and secure databases.",
-    icon: <FiServer size={24} />,
-    color: "from-emerald-400 to-green-600",
-    shadow: "shadow-emerald-500/20",
+    icon: FiServer,
+    color: "from-emerald-400 to-teal-500",
+    shadow: "hover:shadow-[0_18px_40px_-20px_rgba(16,185,129,0.35)]",
     date: "Full-Stack Era",
   },
   {
     title: "Building Real-World Applications",
     description: "Currently developing scalable, production-ready web apps for clients and personal growth, focusing on performance and clean architecture.",
-    icon: <FiBookOpen size={24} />,
+    icon: FiBookOpen,
     color: "from-purple-500 to-indigo-500",
-    shadow: "shadow-purple-500/20",
+    shadow: "hover:shadow-[0_18px_40px_-20px_rgba(139,92,246,0.35)]",
     date: "Present",
   },
 ];
@@ -64,99 +65,86 @@ export default function Journey() {
   const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <section id="journey" className="py-32 relative overflow-hidden bg-slate-950">
-      {/* Background Orbs */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none mix-blend-screen" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-600/10 rounded-full blur-3xl pointer-events-none mix-blend-screen" />
-
-      <div className="container mx-auto px-6 md:px-12 max-w-6xl relative z-10" ref={containerRef}>
-        
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="text-center mb-24"
-        >
-          <span className="text-cyan-400 text-sm font-semibold tracking-wider uppercase mb-3 block">
-            Career Timeline
-          </span>
-          <h2 className="text-4xl md:text-6xl font-extrabold mb-6 text-white tracking-tight">
-            My <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-cyan-400 to-emerald-400">Journey</span>
-          </h2>
-          <div className="w-24 h-1.5 bg-gradient-to-r from-purple-600 via-cyan-500 to-emerald-400 mx-auto rounded-full mb-6"></div>
-          <p className="max-w-2xl mx-auto text-slate-400 text-lg">
-            A chronological timeline of my evolution as a software developer, from basic problem-solving to architecting full-stack production systems.
-          </p>
-        </motion.div>
+    <section id="journey" className="section-surface-a py-24 sm:py-28 relative overflow-clip">
+      <div className="container mx-auto px-5 sm:px-8 max-w-6xl relative z-10">
+        <SectionHeading label="Career Timeline" title="My" accent="Journey">
+          From solving algorithmic problems in C++ to architecting full-stack web applications.
+        </SectionHeading>
 
         {/* Timeline Container */}
-        <div className="relative">
-          {/* Static Background Line */}
-          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-1 bg-slate-800/50 transform md:-translate-x-1/2 rounded-full hidden sm:block"></div>
-          
-          {/* Animated Foreground Line */}
-          <motion.div 
-            style={{ height: lineHeight }}
-            className="absolute left-8 md:left-1/2 top-0 w-1 bg-gradient-to-b from-purple-500 via-cyan-400 to-emerald-500 transform md:-translate-x-1/2 rounded-full hidden sm:block shadow-[0_0_15px_rgba(6,182,212,0.5)] origin-top"
-          ></motion.div>
+        <div className="relative" ref={containerRef}>
+          {/* Static Background Line (desktop) */}
+          <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-slate-800/70 -translate-x-1/2 rounded-full hidden sm:block" />
 
-          <div className="space-y-12 sm:space-y-24">
+          {/* Animated Foreground Line (desktop) */}
+          <motion.div
+            style={{ height: lineHeight }}
+            className="timeline-progress absolute left-1/2 top-0 w-1 bg-gradient-to-b from-violet-500 via-cyan-400 to-emerald-400 -translate-x-1/2 rounded-full hidden sm:block shadow-[0_0_16px_rgba(6,182,212,0.5)] origin-top"
+          />
+
+          <div className="space-y-6 sm:space-y-16 lg:space-y-20">
             {journeySteps.map((step, index) => {
               const isEven = index % 2 === 0;
+              const Icon = step.icon;
               return (
                 <div
-                  key={index}
+                  key={step.title}
                   className={`relative flex items-center justify-between flex-col sm:flex-row ${
                     isEven ? "sm:flex-row-reverse" : "sm:flex-row"
                   }`}
                 >
-                  {/* Timeline Dot with Pulse Animation */}
-                  <div className="hidden sm:flex absolute left-1/2 transform -translate-x-1/2 w-16 h-16 rounded-full glass-card border border-slate-700 bg-slate-900 items-center justify-center z-20 shadow-2xl overflow-hidden group">
-                    <div className={`absolute inset-0 bg-gradient-to-br ${step.color} opacity-20 group-hover:opacity-100 transition-opacity duration-500`}></div>
+                  {/* Desktop Center Node */}
+                  <div className="hidden sm:flex absolute left-1/2 -translate-x-1/2 w-14 h-14 lg:w-16 lg:h-16 rounded-full border border-slate-700/80 bg-[#070f23] items-center justify-center z-20 shadow-xl overflow-clip group">
+                    <div className={`timeline-node absolute inset-0 bg-gradient-to-br ${step.color} opacity-25 group-hover:opacity-100 transition-opacity duration-400`} />
                     <motion.div
-                      initial={{ scale: 0.8 }}
+                      initial={{ scale: 0.85 }}
                       whileInView={{ scale: 1 }}
                       viewport={{ once: true }}
-                      transition={{ type: "spring", bounce: 0.5 }}
+                      transition={{ type: "spring", bounce: 0.45 }}
                       className="relative z-10 text-white"
                     >
-                      {step.icon}
+                      <Icon size={22} />
                     </motion.div>
                   </div>
 
-                  {/* Empty Spacer for Layout */}
-                  <div className="hidden sm:block w-5/12"></div>
+                  {/* Spacer */}
+                  <div className="hidden sm:block w-5/12" />
 
                   {/* Timeline Card */}
                   <motion.div
-                    initial={{ opacity: 0, x: isEven ? 60 : -60, y: 30 }}
+                    initial={{ opacity: 0, x: isEven ? 24 : -24, y: 18 }}
                     whileInView={{ opacity: 1, x: 0, y: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.7, type: "spring", bounce: 0.4 }}
+                    viewport={{ once: true, margin: "-80px" }}
+                    transition={{ duration: 0.55, type: "spring", bounce: 0.3 }}
                     className={`w-full sm:w-5/12 relative group ${
                       isEven ? "sm:text-left" : "sm:text-right"
                     }`}
                   >
-                    {/* Glowing Accent Line pointing to dot */}
-                    <div className={`hidden sm:block absolute top-1/2 -translate-y-1/2 w-8 h-[2px] bg-gradient-to-r ${step.color} ${isEven ? "-left-8" : "-right-8"}`}></div>
+                    {/* Connector line (desktop) */}
+                    <div
+                      className={`hidden sm:block absolute top-1/2 -translate-y-1/2 w-[calc(20%-2rem)] h-[2px] bg-gradient-to-r ${step.color} opacity-65 ${
+                        isEven ? "left-full" : "right-full"
+                      }`}
+                    />
 
-                    <div className={`glass-card p-8 rounded-3xl border border-slate-800 bg-slate-900/60 backdrop-blur-xl relative overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:border-slate-600 hover:shadow-2xl ${step.shadow}`}>
-                      
-                      {/* Gradient Hover Effect */}
-                      <div className={`absolute inset-0 bg-gradient-to-br ${step.color} opacity-0 group-hover:opacity-5 transition-opacity duration-500`}></div>
-                      
-                      {/* Date Badge */}
-                      <span className={`inline-block px-4 py-1.5 rounded-full text-xs font-bold mb-4 bg-gradient-to-r ${step.color} text-white shadow-lg`}>
-                        {step.date}
-                      </span>
-                      
-                      <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors duration-300">
+                    <div className={`glass-card p-6 sm:p-7 rounded-3xl relative overflow-hidden transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1.5 hover:border-cyan-400/35 ${step.shadow}`}>
+                      <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${step.color} opacity-0 group-hover:opacity-[0.07] transition-opacity duration-400`} />
+
+                      <div className={`relative z-10 flex items-center gap-3 mb-4 ${isEven ? "sm:justify-start" : "sm:justify-end"}`}>
+                        {/* Mobile Icon */}
+                        <span className={`sm:hidden grid size-10 place-items-center rounded-xl bg-gradient-to-br ${step.color} text-white shadow-md shrink-0`}>
+                          <Icon size={18} />
+                        </span>
+                        <span className={`inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-gradient-to-r ${step.color} text-white shadow-md`}>
+                          {step.date}
+                        </span>
+                      </div>
+
+                      <h3 className="relative z-10 text-xl sm:text-2xl font-bold text-white mb-2.5 group-hover:text-cyan-300 transition-colors duration-300">
                         {step.title}
                       </h3>
-                      
-                      <p className="text-slate-400 text-sm leading-relaxed">
+
+                      <p className="relative z-10 text-slate-400 text-sm leading-relaxed">
                         {step.description}
                       </p>
                     </div>
@@ -167,20 +155,21 @@ export default function Journey() {
           </div>
         </div>
 
-        {/* Scroll Indicator */}
-        <motion.div 
+        {/* Bottom Indicator */}
+        <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 1 }}
-          className="mt-32 text-center flex flex-col items-center justify-center opacity-50"
+          transition={{ delay: 0.3, duration: 0.8 }}
+          className="mt-20 sm:mt-24 text-center flex flex-col items-center justify-center opacity-70"
         >
-          <p className="text-sm text-slate-500 font-medium mb-3 uppercase tracking-widest">The journey continues</p>
-          <motion.div animate={{ y: [0, 10, 0] }} transition={{ repeat: Infinity, duration: 2 }}>
-            <FiArrowDownCircle className="text-3xl text-cyan-500/50" />
-          </motion.div>
+          <p className="text-xs text-slate-400 font-semibold mb-2.5 uppercase tracking-[0.2em]">
+            The journey continues
+          </p>
+          <div className="journey-arrow">
+            <FiArrowDownCircle className="text-2xl text-cyan-400/70" />
+          </div>
         </motion.div>
-
       </div>
     </section>
   );

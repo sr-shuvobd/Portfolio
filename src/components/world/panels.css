@@ -1,0 +1,74 @@
+html:has(.world dialog[open]) { overflow: hidden; }
+.panel {
+  position: fixed;
+  margin: auto;
+  width: min(550px, 92vw);
+  max-height: 86dvh;
+  color: #ece6f7;
+  background: #28203f;
+  border: 4px solid var(--ink);
+  box-shadow: 0 0 0 3px #efc381, 0 0 0 7px var(--ink), 0 12px var(--ink), 0 23px 64px #120d29aa;
+  border-radius: 12px;
+  user-select: text;
+  line-height: 1.1;
+  scrollbar-color: #836f97 #261c39;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.panel[open] { animation: open-panel .18s ease-out; }
+@keyframes open-panel { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.panel::backdrop { background: #170e34aa; backdrop-filter: blur(4px); }
+.panel header, .panel footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 24px;
+  background: #382c53;
+  color: var(--cream);
+}
+.panel header { position: sticky; top: 0; z-index: 1; border-bottom: 3px solid #1a132a; }
+.panel h3, .panel button, .panel li {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.panel h3 { font-size: 38px; gap: 14px; }
+.panel h3 svg { width: 30px; flex-shrink: 0; color: var(--sun); }
+.panel footer { font-size: 21px; border-top: 2px solid #4c4263; }
+.panel footer button:last-child { color: var(--sun); }
+.panel .close-panel { font-size: 25px; padding: 4px; }
+.panel :is(a,button):hover { color: #ffd362; }
+.panel .content {
+  font: 450 15px/1.65 system-ui, sans-serif;
+  display: grid;
+  gap: 20px;
+  padding: 25px;
+  color: #e6dff3;
+}
+.panel .content > * { min-width: 0; }
+.skill-group { display: flex; gap: 7px; flex-wrap: wrap; }
+.skill-group li, .guide-links button {
+  background: #382d50;
+  border: 1px solid #5d4b78;
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.skill-group svg { font-size: 19px; }
+.guide-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+.guide-links button { padding: 12px; font: 24px/1 var(--font-game); }
+.guide-links svg { width: 22px; }
+.guide-links svg:last-child { margin-left: auto; }
+.complete { display: flex; align-items: center; gap: 10px; color: #99ffc3; }
+.complete svg { width: 20px; }
+.panel footer button:last-child { margin-left: auto; }
+@media (max-width: 540px) {
+  .panel header, .panel footer { padding: 12px 14px; }
+  .panel footer { font-size: 18px; }
+  .panel h3 { font-size: 29px; }
+  .panel .content { padding: 17px; font-size: 14px; }
+  .guide-links button { padding: 10px; font-size: 20px; }
+  .guide-links svg:last-child { display: none; }
+  .skill-group li { font-size: 13px; padding: 5px 9px; }
+}

@@ -29,13 +29,17 @@ export default function Navbar() {
       const sections = navLinks.map((link) => link.name.toLowerCase());
       const scrollPosition = window.scrollY + 200;
 
+      if (window.scrollY < 100) {
+        setActiveSection("home");
+        return;
+      }
+
       for (const section of sections) {
         const element = document.getElementById(section);
-        if (
-          element &&
-          element.offsetTop <= scrollPosition &&
-          element.offsetTop + element.offsetHeight > scrollPosition
-        ) {
+        if (!element) continue;
+        const top = element.getBoundingClientRect().top + window.scrollY;
+        const height = element.offsetHeight;
+        if (top <= scrollPosition && top + height > scrollPosition) {
           setActiveSection(section);
         }
       }
@@ -46,14 +50,33 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [pathname]);
 
+  const handleNavClick = (event, href) => {
+    setIsOpen(false);
+    if (pathname !== "/" || !href.includes("#")) return;
+    const id = href.split("#")[1];
+    event.preventDefault();
+    if (id === "home" || id === "top") {
+      setActiveSection("home");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.history.replaceState(null, "", "/");
+      return;
+    }
+    const element = document.getElementById(id);
+    if (element) {
+      setActiveSection(id);
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", `#${id}`);
+    }
+  };
+
   return (
     <header
-      className={`fixed top-0 w-full z-50 transition-all duration-500 flex justify-center ${
+      className={`fixed top-0 w-full z-50 pointer-events-none transition-all duration-500 flex justify-center ${
         scrolled ? "pt-4" : "pt-6"
       }`}
     >
       <div
-        className={`flex items-center justify-between transition-all duration-500 ${
+        className={`pointer-events-auto flex items-center justify-between transition-all duration-500 ${
           scrolled
             ? "w-[90%] max-w-5xl glass-card rounded-full px-6 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.3)] border-slate-700/50 bg-[#0f172a]/70 backdrop-blur-xl"
             : "w-full container mx-auto px-6 md:px-12 py-2"
@@ -62,6 +85,7 @@ export default function Navbar() {
         {/* Logo */}
         <motion.a
           href="/#home"
+          onClick={(e) => handleNavClick(e, "/#home")}
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
@@ -80,6 +104,7 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={linkHref}
+                onClick={(e) => handleNavClick(e, linkHref)}
                 style={{ "--order": index }}
                 aria-current={isActive ? "location" : undefined}
                 className={`relative px-4 py-2 text-sm font-medium transition-colors rounded-full ${
@@ -89,7 +114,7 @@ export default function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 z-[-1] bg-gradient-to-r from-purple-600/50 to-cyan-600/50 rounded-full border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.2)]"
+                    className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-purple-600/50 to-cyan-600/50 rounded-full border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.2)]"
                     transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                   />
                 )}
@@ -139,7 +164,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="site-links md:hidden absolute top-24 left-1/2 -translate-x-1/2 w-[90%] glass-card rounded-2xl border border-slate-700 py-6 flex flex-col items-center gap-4 shadow-2xl z-40 bg-[#0f172a]/95 backdrop-blur-3xl"
+            className="site-links pointer-events-auto md:hidden absolute top-24 left-1/2 -translate-x-1/2 w-[90%] glass-card rounded-2xl border border-slate-700 py-6 flex flex-col items-center gap-4 shadow-2xl z-40 bg-[#0f172a]/95 backdrop-blur-3xl"
           >
             {navLinks.map((link, index) => {
               const isActive = pathname === "/" && activeSection === link.name.toLowerCase();
@@ -151,7 +176,7 @@ export default function Navbar() {
                   href={linkHref}
                   style={{ "--order": index }}
                   aria-current={isActive ? "location" : undefined}
-                  onClick={() => setIsOpen(false)}
+                  onClick={(e) => handleNavClick(e, linkHref)}
                   className={`text-base font-semibold px-6 py-2.5 rounded-full w-3/4 text-center transition-all ${
                     isActive
                       ? "bg-gradient-to-r from-purple-600/30 to-cyan-600/30 border border-cyan-500/30 text-white shadow-[0_0_15px_rgba(6,182,212,0.2)]"

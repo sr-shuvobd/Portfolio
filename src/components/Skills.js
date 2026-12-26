@@ -140,7 +140,7 @@ export default function Skills() {
     <section id="skills" className={`section-surface-a ${styles.section}`} aria-label="Technical Skills">
       <div className="portfolio-width relative z-10">
         <SectionHeading label="Capabilities & Technologies" title="Technical" accent="Skills">
-          A quick look at the languages, frameworks, and tools I build with—or switch to the interactive island to explore them.
+          A quick look at the languages, frameworks, and tools I build with—or switch to the interactive 2D island to explore them.
         </SectionHeading>
 
         {/* Sleek Centered View Switcher */}
